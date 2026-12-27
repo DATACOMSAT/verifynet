@@ -1,0 +1,5 @@
+d7f1f040c6ad26e96587ebc355d4dc0bfa9acdd10f53a2ce28650012b331660e  verifynet-v0.1.0-windows-amd64.exe
+6f2ceee24e2cdad8a6927c60c16621f954e6239d0745c52d967d9f4ebb53f555  verifynet-v0.1.0-linux-amd64
+3f1d037fcb6d91b5ba141c78acd1b88df959756833f62bdaf4b125b353bdbedb  verifynet-v0.1.0-linux-arm64
+9ce71a207fb7e5f92bedf4ff1850bfe2f8106747afbf7a50cdd82b43318ff0cd  verifynet_0.1.0_amd64.deb
+30dbc41659d197fe9a36a57cce6a52b689261a611b8251998744bd4d2465a83f  verifynet_0.1.0_arm64.deb

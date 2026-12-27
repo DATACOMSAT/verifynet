@@ -1,0 +1,8 @@
+# Release binaries are uploaded as GitHub Release assets, not committed.
+releases/**/*.exe
+releases/**/*.deb
+releases/**/verifynet-v*
+
+# Live ISO build output
+live-usb/out/
+*.iso
