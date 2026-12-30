@@ -5,14 +5,14 @@
 # Uses only the released binary package (.deb) — no source code is needed.
 #
 # Usage: build-live-iso-common.sh <debian|ubuntu> [suite] [amd64|arm64]
-#   Environment: RELEASES_DIR (default: ../releases/v0.2.3), OUT_DIR (default: ./out)
+#   Environment: RELEASES_DIR (default: ../releases/v0.2.4), OUT_DIR (default: ./out)
 set -euo pipefail
 
 DISTRO="${1:?usage: $0 <debian|ubuntu> [suite] [arch]}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-RELEASES_DIR="${RELEASES_DIR:-$HERE/../releases/v0.2.3}"
+RELEASES_DIR="${RELEASES_DIR:-$HERE/../releases/v0.2.4}"
 OUT_DIR="${OUT_DIR:-$HERE/out}"
-VERSION="0.2.3"
+VERSION="0.2.4"
 
 case "$DISTRO" in
   debian) SUITE="${2:-bookworm}"; MODE="debian" ;;

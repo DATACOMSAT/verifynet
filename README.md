@@ -2,15 +2,25 @@
 
 **Local network, TLS & file integrity inspector — closed-source freeware (© 2026 M.M — DATACOMSAT. All Rights Reserved.)**
 
-Single standalone static binary for **Windows (x64)** and **Linux (x64 / ARM64)**. Zero external dependencies, zero telemetry, 100% read-only & defensive.
+Single standalone static binary for **Windows (x64)** and **Linux (x64 / ARM64)**. Zero external dependencies, zero telemetry, read-only & defensive. It runs locally and connects to the network only when the user starts a TLS or DNS check; it sends nothing to DATACOMSAT.
+
+Published by **DATACOMSAT Lab**, an independent software lab signed M.M. For now, all DATACOMSAT software is free, educational and non-commercial. See the [charter](https://datacomsat.com/charter/).
+
+---
+
+## What's New in v0.2.4 — Security Hardening Release
+
+Following an **internal red team audit** and a counter-audit of the fixes, v0.2.4 strengthens access to the local dashboard and the protection of the content it displays. All fixes published with v0.2.3 are retained. **v0.2.4 is the only supported version**; earlier versions are obsolete. Details: [`CHANGELOG.md`](CHANGELOG.md), [`SECURITY.md`](SECURITY.md) and the [security advisory](https://github.com/DATACOMSAT/verifynet/security/advisories).
+
+Changes in v0.2.4: security hardening of the local dashboard; release packaging cleaned up. Third-party licence notices are listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md). A small number of low-severity hardening items are scheduled for the next release.
 
 ---
 
 ## What's New in v0.2.3 — Security Hardening Release
 
-Following an **internal red team audit** and a counter-audit of the fixes, v0.2.3 hardens the local dashboard and the release distribution. Earlier versions (v0.1.0 to v0.2.2) are obsolete and have been removed from this repository; **v0.2.3 is the only supported version**. Details: [`CHANGELOG.md`](CHANGELOG.md), [`SECURITY.md`](SECURITY.md) and the [security advisory](https://github.com/DATACOMSAT/verifynet/security/advisories).
+Following an **internal red team audit** and a counter-audit of the fixes, v0.2.3 hardens the local dashboard and the release distribution. Earlier versions (v0.1.0 to v0.2.2) are obsolete and have been removed from this repository; v0.2.3 has since been superseded by v0.2.4. Details: [`CHANGELOG.md`](CHANGELOG.md), [`SECURITY.md`](SECURITY.md) and the [security advisory](https://github.com/DATACOMSAT/verifynet/security/advisories).
 
-Security fixes in v0.2.3 (affected: VerifyNet <= 0.2.2, patched: 0.2.3): access control on the local dashboard strengthened (VN-01, High), file output handling hardened (VN-03, Low), local server robustness improved (VN-04, Low), security headers applied consistently (VN-06, Low), Windows system command handling hardened (VN-08, Low). Release checksums are now signed with Ed25519. The per-finding summary is in [`CHANGELOG.md`](CHANGELOG.md). A small number of low-severity hardening items are scheduled for the next release.
+Security fixes in v0.2.3 (affected: VerifyNet <= 0.2.2, patched: 0.2.3): see [CHANGELOG.md](CHANGELOG.md) for the per-finding summary. Release checksums are now signed with Ed25519. The per-finding summary is in [`CHANGELOG.md`](CHANGELOG.md). A small number of low-severity hardening items are scheduled for the next release.
 
 ---
 
@@ -43,17 +53,25 @@ Security fixes in v0.2.3 (affected: VerifyNet <= 0.2.2, patched: 0.2.3): access 
 
 ---
 
-## Downloads — v0.2.3
+## Downloads — v0.2.4
 
-Official release: [**VerifyNet v0.2.3 on GitHub Releases**](https://github.com/DATACOMSAT/verifynet/releases/tag/v0.2.3). The same files are mirrored in [`releases/v0.2.3/`](releases/v0.2.3/), with [`SHA256SUMS.txt`](releases/v0.2.3/SHA256SUMS.txt), its Ed25519 signature [`SHA256SUMS.txt.sig`](releases/v0.2.3/SHA256SUMS.txt.sig) and the public key [`datacomsat-release-ed25519.pub.pem`](releases/v0.2.3/datacomsat-release-ed25519.pub.pem):
+Official release: [**VerifyNet v0.2.4 on GitHub Releases**](https://github.com/DATACOMSAT/verifynet/releases/tag/v0.2.4). The same files are mirrored in [`releases/v0.2.4/`](releases/v0.2.4/), with [`SHA256SUMS.txt`](releases/v0.2.4/SHA256SUMS.txt), its Ed25519 signature [`SHA256SUMS.txt.sig`](releases/v0.2.4/SHA256SUMS.txt.sig) and the public key [`datacomsat-release-ed25519.pub.pem`](releases/v0.2.4/datacomsat-release-ed25519.pub.pem):
 
 | Platform | File | Notes |
 |---|---|---|
-| Windows x64 | `verifynet-v0.2.3-windows-amd64.exe` | Double-click opens interactive menu (`[1]` launches Visual Dashboard, `[9]` switches FR/EN/AR) |
-| Linux x64 | `verifynet-v0.2.3-linux-amd64` | Static binary (`CGO_ENABLED=0`) |
-| Linux ARM64 | `verifynet-v0.2.3-linux-arm64` | Static binary (`CGO_ENABLED=0`) |
-| Debian / Ubuntu x64 | `verifynet_0.2.3_amd64.deb` | Includes `/usr/bin/verifynet`, icon & `.desktop` launcher |
-| Debian / Ubuntu ARM64 | `verifynet_0.2.3_arm64.deb` | Includes `/usr/bin/verifynet`, icon & `.desktop` launcher |
+| Windows x64 | `verifynet-v0.2.4-windows-amd64.exe` | Double-click opens interactive menu (`[1]` launches Visual Dashboard, `[9]` switches FR/EN/AR) |
+| Linux x64 | `verifynet-v0.2.4-linux-amd64` | Static binary (`CGO_ENABLED=0`) |
+| Linux ARM64 | `verifynet-v0.2.4-linux-arm64` | Static binary (`CGO_ENABLED=0`) |
+| Debian / Ubuntu x64 | `verifynet_0.2.4_amd64.deb` | Includes `/usr/bin/verifynet`, icon & `.desktop` launcher |
+| Debian / Ubuntu ARM64 | `verifynet_0.2.4_arm64.deb` | Includes `/usr/bin/verifynet`, icon & `.desktop` launcher |
+
+| File | SHA-256 |
+|---|---|
+| `verifynet-v0.2.4-windows-amd64.exe` | `a9dddc6e52b3fc5b2258992ce041d44b13106ec8bd3bae0fbb3fb2d4a22a7eed` |
+| `verifynet-v0.2.4-linux-amd64` | `6e766d21580c340c914323e0e50864277008d6ae4679fc52dfd1d51e631b57dc` |
+| `verifynet-v0.2.4-linux-arm64` | `b20e92bd471618488087b7f676528e6c891e1eb7e4ec367d52d048eac03168ae` |
+| `verifynet_0.2.4_amd64.deb` | `16fc72d677522b6af53c357ce3dcd2189daf7e924b9e8d806311812b377991c6` |
+| `verifynet_0.2.4_arm64.deb` | `4b419e95e68aa67dfa69b63559cf9443c1bc81e45a2e492b2a80e179b36621c9` |
 
 ### Verify the Ed25519 signature and checksums
 
@@ -68,7 +86,7 @@ openssl pkeyutl -verify -pubin -inkey datacomsat-release-ed25519.pub.pem -rawin 
 sha256sum -c SHA256SUMS.txt
 ```
 
-On Windows PowerShell, step 2 can be done with `Get-FileHash .\verifynet-v0.2.3-windows-amd64.exe -Algorithm SHA256` and compared with the matching line of `SHA256SUMS.txt`.
+On Windows PowerShell, step 2 can be done with `Get-FileHash .\verifynet-v0.2.4-windows-amd64.exe -Algorithm SHA256` and compared with the matching line of `SHA256SUMS.txt`.
 
 **Release public key fingerprint** (SHA-256 of the PEM file): `cdd7f2f77ef2892d5071a3023e9d2d46c2c05dc6c6258d9434c7c1ae483f8fce`. Compare it with the fingerprint published on <https://datacomsat.com/security/>.
 
@@ -79,7 +97,7 @@ If the signature does not verify, do not run the files.
 ## Quick Start
 
 ```bash
-# Launch the local offline visual dashboard in your browser (127.0.0.1 only)
+# Launch the local visual dashboard in your browser (127.0.0.1 only)
 verifynet ui
 
 # Launch directly in French, English, or Arabic
@@ -113,6 +131,8 @@ verifynet diff ./backup-a ./backup-b --algo sha512
 ---
 
 ## Official CVE & Security Advisories (Static Reference)
+
+These links are informational references only. DATACOMSAT Lab is not affiliated with the organisations listed.
 
 VerifyNet never performs background network calls; these 37 official portals are static references, ordered global standards first, then regional CERTs worldwide, then OS/vendor bulletins. The dashboard Settings page groups them with region filters.
 
@@ -169,9 +189,9 @@ VerifyNet never performs background network calls; these 37 official portals are
 
 ---
 
-## Security & Privacy Guarantees
+## Security & Privacy
 
-- **100% Read-Only & Defensive**: never scans other hosts, never injects packets, never modifies firewall, antivirus, or OS settings.
+- **Read-Only & Defensive**: never scans other hosts, never injects packets, never modifies firewall, antivirus, or OS settings.
 - **Zero Telemetry**: makes no outbound calls unless you explicitly run `net tls` or `net dns` against a target host.
-- **Loopback-Only UI**: `verifynet ui` binds strictly to `127.0.0.1`, enforces strict `Content-Security-Policy`, and requires a per-session random token for all `/api/*` requests; access control on the local dashboard was strengthened in v0.2.3.
+- **Loopback-Only UI**: the local dashboard is available only on the user's own computer; access control was strengthened in v0.2.4.
 - **Closed-Source Freeware**: free to use and redistribute unmodified with `LICENSE`; source code is proprietary (`© 2026 M.M — DATACOMSAT. All Rights Reserved.`). See [`LICENSE`](LICENSE) and [`SECURITY.md`](SECURITY.md).

@@ -8,14 +8,14 @@
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 0.2.3   | :white_check_mark: |
-| <= 0.2.2 | :x: (obsolete, withdrawn) |
+| 0.2.4   | :white_check_mark: |
+| <= 0.2.3 | :x: (obsolete) |
 
-Security fixes are provided for the latest release only: **v0.2.3**. Please upgrade from any earlier version.
+Security fixes are provided for the latest release only: **v0.2.4**. Please upgrade from any earlier version.
 
 ## Security advisories
 
-- [VerifyNet security advisories](https://github.com/DATACOMSAT/verifynet/security/advisories) — findings of our internal red team audit and their fixes in v0.2.3.
+- [VerifyNet security advisories](https://github.com/DATACOMSAT/verifynet/security/advisories) — findings of our internal red team audit and their fixes, up to v0.2.4.
 - [CHANGELOG.md](CHANGELOG.md) — per-finding summary.
 
 ## Reporting a vulnerability
@@ -71,8 +71,9 @@ Out of scope: vulnerabilities in third-party servers inspected with `verifynet`,
 
 - Read-only network inspection; no modification of system configuration.
 - No telemetry, no automatic update, no account.
-- Local dashboard bound to `127.0.0.1`, with strengthened access control (v0.2.3).
+- Local dashboard with strengthened access control.
 - Signed release checksums (Ed25519).
+- No software is free of risk. If you find a vulnerability, please report it privately to security@datacomsat.com.
 - Statically linked standalone binaries, built without compression packers.
 - Files are hashed by streaming with a fixed-size buffer.
 
