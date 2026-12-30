@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# DATACOMSAT — hook anti-fuite versionné (.githooks). © M.M — All Rights Reserved.
+# Installé par .githooks/installer.sh (git config core.hooksPath .githooks).
+# Échec fermé : si le contrôleur privé est absent, l'opération est bloquée.
+mode="$(basename "$0")"
+if [ -z "${DATACOMSAT_OUTILS-}" ]; then
+  case "$mode" in
+    pre-commit|commit-msg)
+      echo "anti-fuite ($mode): ATTENTION, DATACOMSAT_OUTILS non défini ; contrôle ignoré. Définir cette variable avec le chemin absolu du dossier des outils anti-fuite." >&2
+      exit 0
+      ;;
+    *)
+      echo "anti-fuite ($mode): DATACOMSAT_OUTILS non défini ; opération bloquée. Définir cette variable avec le chemin absolu du dossier des outils anti-fuite." >&2
+      exit 2
+      ;;
+  esac
+fi
+case "$DATACOMSAT_OUTILS" in
+  /*) ;;
+  *) echo "anti-fuite: DATACOMSAT_OUTILS doit être un chemin absolu. Blocage." >&2; exit 2 ;;
+esac
+dir=$DATACOMSAT_OUTILS
+checker=$dir/anti-fuite.sh
+if [ ! -x "$checker" ]; then
+  echo "anti-fuite: script de contrôle absent ou non exécutable. Blocage." >&2
+  exit 2
+fi
+case "$mode" in
+  pre-commit) exec "$checker" --pre-commit ;;
+  pre-push)   exec "$checker" --pre-push "$@" ;;
+  commit-msg) exec "$checker" --commit-msg "$1" ;;
+  *) echo "hook inconnu : $mode" >&2; exit 2 ;;
+esac
