@@ -10,13 +10,7 @@ Single standalone static binary for **Windows (x64)** and **Linux (x64 / ARM64)*
 
 Following an **internal red team audit** and a counter-audit of the fixes, v0.2.3 hardens the local dashboard and the release distribution. Earlier versions (v0.1.0 to v0.2.2) are obsolete and have been removed from this repository; **v0.2.3 is the only supported version**. Details: [`CHANGELOG.md`](CHANGELOG.md), [`SECURITY.md`](SECURITY.md) and the [security advisory](https://github.com/DATACOMSAT/verifynet/security/advisories).
 
-- **Local dashboard access hardening**: strict `Host` (`127.0.0.1:<port>` / `localhost:<port>`), `Origin` and `Sec-Fetch-Site` validation on all HTTP routes (DNS rebinding and cross-site requests are refused).
-- **One-time session bootstrap**: `GET /` no longer serves the API session token unconditionally; the dashboard opens through a one-time launch key that establishes an `HttpOnly; SameSite=Strict` session cookie.
-- **Signed release checksums**: `SHA256SUMS.txt` is accompanied by an Ed25519 detached signature (`SHA256SUMS.txt.sig`) verifiable with the published public key (`datacomsat-release-ed25519.pub.pem`).
-- **Symlink refusal on file output**: `net watch --log` and `hash -o` refuse to write through symbolic links.
-- **Stricter CSP and uniform headers**: `script-src 'unsafe-inline'` replaced by a per-response cryptographic nonce; security headers applied to every response, including 404, 403 and `/favicon.ico`.
-- **Complete HTTP server timeouts**: `ReadTimeout`, `WriteTimeout` and `IdleTimeout` added alongside `ReadHeaderTimeout`.
-- **Windows hardening**: embedded application manifest (`asInvoker`, `longPathAware`); built-in Windows utilities resolved through absolute `System32` paths under the Windows system directory.
+Security fixes in v0.2.3 (affected: VerifyNet <= 0.2.2, patched: 0.2.3): access control on the local dashboard strengthened (VN-01, High), file output handling hardened (VN-03, Low), local server robustness improved (VN-04, Low), security headers applied consistently (VN-06, Low), Windows system command handling hardened (VN-08, Low). Release checksums are now signed with Ed25519. The per-finding summary is in [`CHANGELOG.md`](CHANGELOG.md). A small number of low-severity hardening items are scheduled for the next release.
 
 ---
 
@@ -179,5 +173,5 @@ VerifyNet never performs background network calls; these 37 official portals are
 
 - **100% Read-Only & Defensive**: never scans other hosts, never injects packets, never modifies firewall, antivirus, or OS settings.
 - **Zero Telemetry**: makes no outbound calls unless you explicitly run `net tls` or `net dns` against a target host.
-- **Loopback-Only UI**: `verifynet ui` binds strictly to `127.0.0.1`, enforces strict `Content-Security-Policy`, and requires a per-session random token for all `/api/*` requests, validates `Host`, `Origin` and `Sec-Fetch-Site`, and opens only through a one-time launch key (v0.2.3).
+- **Loopback-Only UI**: `verifynet ui` binds strictly to `127.0.0.1`, enforces strict `Content-Security-Policy`, and requires a per-session random token for all `/api/*` requests; access control on the local dashboard was strengthened in v0.2.3.
 - **Closed-Source Freeware**: free to use and redistribute unmodified with `LICENSE`; source code is proprietary (`© 2026 M.M — DATACOMSAT. All Rights Reserved.`). See [`LICENSE`](LICENSE) and [`SECURITY.md`](SECURITY.md).
