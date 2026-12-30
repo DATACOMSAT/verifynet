@@ -6,6 +6,20 @@ Single standalone static binary for **Windows (x64)** and **Linux (x64 / ARM64)*
 
 ---
 
+## What's New in v0.2.3 — Security Hardening Release
+
+Following an **internal red team audit** and a counter-audit of the fixes, v0.2.3 hardens the local dashboard and the release distribution. Earlier versions (v0.1.0 to v0.2.2) are obsolete and have been removed from this repository; **v0.2.3 is the only supported version**. Details: [`CHANGELOG.md`](CHANGELOG.md), [`SECURITY.md`](SECURITY.md) and the [security advisory](https://github.com/DATACOMSAT/verifynet/security/advisories).
+
+- **Local dashboard access hardening**: strict `Host` (`127.0.0.1:<port>` / `localhost:<port>`), `Origin` and `Sec-Fetch-Site` validation on all HTTP routes (DNS rebinding and cross-site requests are refused).
+- **One-time session bootstrap**: `GET /` no longer serves the API session token unconditionally; the dashboard opens through a one-time launch key that establishes an `HttpOnly; SameSite=Strict` session cookie.
+- **Signed release checksums**: `SHA256SUMS.txt` is accompanied by an Ed25519 detached signature (`SHA256SUMS.txt.sig`) verifiable with the published public key (`datacomsat-release-ed25519.pub.pem`).
+- **Symlink refusal on file output**: `net watch --log` and `hash -o` refuse to write through symbolic links.
+- **Stricter CSP and uniform headers**: `script-src 'unsafe-inline'` replaced by a per-response cryptographic nonce; security headers applied to every response, including 404, 403 and `/favicon.ico`.
+- **Complete HTTP server timeouts**: `ReadTimeout`, `WriteTimeout` and `IdleTimeout` added alongside `ReadHeaderTimeout`.
+- **Windows hardening**: embedded application manifest (`asInvoker`, `longPathAware`); built-in Windows utilities resolved through absolute `System32` paths under the Windows system directory.
+
+---
+
 ## What's New in v0.2.2
 
 - **Clean Stop Lifecycle (Zero Spurious Fetch Errors)**: clicking **Stop** (`Arrêter` / `Stop` / `إيقاف`) immediately halts all auto-refresh timers, aborts in-flight requests, clears any error state, disables `Refresh` / `Pause` / `Stop` cleanly (`Arrêté` / `Stopped` / `تم الإيقاف`), and displays a calm neutral **Stopped cleanly** banner without ever triggering `Failed to fetch`.
@@ -35,23 +49,36 @@ Single standalone static binary for **Windows (x64)** and **Linux (x64 / ARM64)*
 
 ---
 
-## Downloads — v0.2.2
+## Downloads — v0.2.3
 
-All release binaries are located in [`releases/v0.2.2/`](releases/v0.2.2/) with verified checksums in [`releases/v0.2.2/SHA256SUMS.txt`](releases/v0.2.2/SHA256SUMS.txt):
+Official release: [**VerifyNet v0.2.3 on GitHub Releases**](https://github.com/DATACOMSAT/verifynet/releases/tag/v0.2.3). The same files are mirrored in [`releases/v0.2.3/`](releases/v0.2.3/), with [`SHA256SUMS.txt`](releases/v0.2.3/SHA256SUMS.txt), its Ed25519 signature [`SHA256SUMS.txt.sig`](releases/v0.2.3/SHA256SUMS.txt.sig) and the public key [`datacomsat-release-ed25519.pub.pem`](releases/v0.2.3/datacomsat-release-ed25519.pub.pem):
 
 | Platform | File | Notes |
 |---|---|---|
-| Windows x64 | `verifynet-v0.2.2-windows-amd64.exe` | Double-click opens interactive menu (`[1]` launches Visual Dashboard, `[9]` switches FR/EN/AR) |
-| Linux x64 | `verifynet-v0.2.2-linux-amd64` | Static binary (`CGO_ENABLED=0`) |
-| Linux ARM64 | `verifynet-v0.2.2-linux-arm64` | Static binary (`CGO_ENABLED=0`) |
-| Debian / Ubuntu x64 | `verifynet_0.2.2_amd64.deb` | Includes `/usr/bin/verifynet`, icon & `.desktop` launcher |
-| Debian / Ubuntu ARM64 | `verifynet_0.2.2_arm64.deb` | Includes `/usr/bin/verifynet`, icon & `.desktop` launcher |
+| Windows x64 | `verifynet-v0.2.3-windows-amd64.exe` | Double-click opens interactive menu (`[1]` launches Visual Dashboard, `[9]` switches FR/EN/AR) |
+| Linux x64 | `verifynet-v0.2.3-linux-amd64` | Static binary (`CGO_ENABLED=0`) |
+| Linux ARM64 | `verifynet-v0.2.3-linux-arm64` | Static binary (`CGO_ENABLED=0`) |
+| Debian / Ubuntu x64 | `verifynet_0.2.3_amd64.deb` | Includes `/usr/bin/verifynet`, icon & `.desktop` launcher |
+| Debian / Ubuntu ARM64 | `verifynet_0.2.3_arm64.deb` | Includes `/usr/bin/verifynet`, icon & `.desktop` launcher |
 
-Verify checksums after downloading:
+### Verify the Ed25519 signature and checksums
+
+Download the binaries, `SHA256SUMS.txt`, `SHA256SUMS.txt.sig` and `datacomsat-release-ed25519.pub.pem` into the same folder, then run (Linux, macOS, or Windows with OpenSSL 3.x):
 
 ```bash
+# 1. Check that the checksum list was signed by the DATACOMSAT release key
+openssl pkeyutl -verify -pubin -inkey datacomsat-release-ed25519.pub.pem -rawin -in SHA256SUMS.txt -sigfile SHA256SUMS.txt.sig
+#    expected output: Signature Verified Successfully
+
+# 2. Check each binary against the signed checksum list
 sha256sum -c SHA256SUMS.txt
 ```
+
+On Windows PowerShell, step 2 can be done with `Get-FileHash .\verifynet-v0.2.3-windows-amd64.exe -Algorithm SHA256` and compared with the matching line of `SHA256SUMS.txt`.
+
+**Release public key fingerprint** (SHA-256 of the PEM file): `cdd7f2f77ef2892d5071a3023e9d2d46c2c05dc6c6258d9434c7c1ae483f8fce`. Compare it with the fingerprint published on <https://datacomsat.com/security/>.
+
+If the signature does not verify, do not run the files.
 
 ---
 
@@ -152,5 +179,5 @@ VerifyNet never performs background network calls; these 37 official portals are
 
 - **100% Read-Only & Defensive**: never scans other hosts, never injects packets, never modifies firewall, antivirus, or OS settings.
 - **Zero Telemetry**: makes no outbound calls unless you explicitly run `net tls` or `net dns` against a target host.
-- **Loopback-Only UI**: `verifynet ui` binds strictly to `127.0.0.1`, enforces strict `Content-Security-Policy`, and requires a per-session random token for all `/api/*` requests.
+- **Loopback-Only UI**: `verifynet ui` binds strictly to `127.0.0.1`, enforces strict `Content-Security-Policy`, and requires a per-session random token for all `/api/*` requests, validates `Host`, `Origin` and `Sec-Fetch-Site`, and opens only through a one-time launch key (v0.2.3).
 - **Closed-Source Freeware**: free to use and redistribute unmodified with `LICENSE`; source code is proprietary (`© 2026 M.M — DATACOMSAT. All Rights Reserved.`). See [`LICENSE`](LICENSE) and [`SECURITY.md`](SECURITY.md).

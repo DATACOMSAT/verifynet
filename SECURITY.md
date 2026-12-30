@@ -8,10 +8,15 @@
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 0.1.x   | :white_check_mark: |
-| < 0.1   | :x:                |
+| 0.2.3   | :white_check_mark: |
+| <= 0.2.2 | :x: (obsolete, withdrawn) |
 
-Security fixes are provided for the latest release.
+Security fixes are provided for the latest release only: **v0.2.3**. Please upgrade from any earlier version.
+
+## Security advisories
+
+- [VerifyNet security advisories](https://github.com/DATACOMSAT/verifynet/security/advisories) — findings of our internal red team audit and their fixes in v0.2.3.
+- [CHANGELOG.md](CHANGELOG.md) — per-finding status and known limitations.
 
 ## Reporting a vulnerability
 
@@ -36,7 +41,16 @@ Please include, when possible:
 
 ## Verifying downloads
 
-Every release publishes `SHA256SUMS.txt`. Check the SHA-256 of each downloaded file before running it (`sha256sum -c SHA256SUMS.txt` on Linux, `Get-FileHash` on Windows).
+Since v0.2.3, every release publishes `SHA256SUMS.txt`, its Ed25519 detached signature `SHA256SUMS.txt.sig`, and the release public key `datacomsat-release-ed25519.pub.pem`.
+
+```bash
+openssl pkeyutl -verify -pubin -inkey datacomsat-release-ed25519.pub.pem -rawin -in SHA256SUMS.txt -sigfile SHA256SUMS.txt.sig
+sha256sum -c SHA256SUMS.txt
+```
+
+Release public key fingerprint (SHA-256 of the PEM file): `cdd7f2f77ef2892d5071a3023e9d2d46c2c05dc6c6258d9434c7c1ae483f8fce`.
+
+Windows Authenticode signing is not yet enabled (it requires a commercial code-signing certificate); rely on the Ed25519 signature above.
 
 ## Response SLA
 
@@ -57,6 +71,8 @@ Out of scope: vulnerabilities in third-party servers inspected with `verifynet`,
 
 - Read-only network inspection; no modification of system configuration.
 - No telemetry, no automatic update, no account.
+- Local dashboard bound to `127.0.0.1`, with `Host`/`Origin`/`Sec-Fetch-Site` validation and a one-time launch key (v0.2.3).
+- Signed release checksums (Ed25519).
 - Statically linked standalone binaries, built without compression packers.
 - Files are hashed by streaming with a fixed-size buffer.
 

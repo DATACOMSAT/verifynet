@@ -4,7 +4,7 @@
 
 This folder builds a **bootable Debian or Ubuntu Live ISO** that already contains `verifynet`. Boot it from a USB stick to inspect a computer's network configuration and check file integrity **without installing anything and without writing to its disks** (a Live system runs from memory/USB).
 
-The scripts embed the released binary package (`verifynet_0.1.0_<arch>.deb`) only. No source code is required or included.
+The scripts embed the released binary package (`verifynet_0.2.3_<arch>.deb`) only. No source code is required or included.
 
 ## Files
 
@@ -23,13 +23,13 @@ sudo apt update
 sudo apt install -y live-build debootstrap xorriso squashfs-tools
 ```
 
-Download the matching `.deb` and `SHA256SUMS.txt` from the verifynet Releases page into `releases/v0.1.0/` next to this folder (this is the default layout of the repository), or point `RELEASES_DIR` to the folder that contains them.
+Download the matching `.deb` and `SHA256SUMS.txt` from the verifynet Releases page into `releases/v0.2.3/` next to this folder (this is the default layout of the repository), or point `RELEASES_DIR` to the folder that contains them.
 
 ## 2. Build the ISO
 
 ```bash
 cd live-usb
-sha256sum -c ../releases/v0.1.0/SHA256SUMS.txt      # optional: check the package first
+sha256sum -c ../releases/v0.2.3/SHA256SUMS.txt      # optional: check the package first
 
 sudo ./build-debian-live-iso.sh                     # Debian bookworm, amd64
 sudo ./build-debian-live-iso.sh bookworm arm64      # Debian, ARM64
